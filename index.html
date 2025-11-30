@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aizitivity Calendar</title>
+    <meta name="description" content="An offline-first PWA Calendar for tasks and events.">
+    <meta name="theme-color" content="#0f1014">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Aizitivity">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png"> 
+    <link rel="manifest" href="manifest.json">
+</head>
+<body data-theme="dark">
+
+    <div id="offline-mask" class="offline-mask">
+        <div class="offline-content">
+            <i class="fas fa-plug offline-icon"></i>
+            <h2 class="offline-title">Offline Mode Active</h2>
+            <p class="offline-message">
+                You are currently disconnected. All data is saved locally, but real-time features are unavailable. 
+                <br>Continue managing your calendar and tasks without interruption.
+            </p>
+            <button class="utility-btn" onclick="document.getElementById('offline-mask').classList.remove('active')">
+                <i class="fas fa-times"></i> Dismiss & Continue
+            </button>
+        </div>
+    </div>
+    
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="app-title-container">
+            <img src="logoo.png" alt="Aizitivity Logo" class="app-logo"> 
+            <div class="app-title">Aizitivity Calendar</div>
+        </div>
+            
+            <button class="create-btn-block" onclick="openModal('modal-selection')">
+                <i class="fas fa-plus"></i> Create New
+            </button>
+
+            <div class="sidebar-card">
+                <div class="card-header"><i class="fas fa-search"></i> Search</div>
+                <input type="text" class="styled-input" id="search-input" placeholder="Search tasks...">
+            </div>
+
+            <div class="sidebar-card">
+                <div class="card-header"><i class="fas fa-filter"></i> Filters</div>
+                
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="styled-select" id="filter-status">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="styled-select" id="filter-category">
+                        <option value="all">All Categories</option>
+                        <option value="School">School</option>
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select class="styled-select" id="filter-priority">
+                        <option value="all">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="utility-btn" onclick="openModal('modal-howto')">
+                    <i class="fas fa-question-circle"></i> How to Use
+                </button>
+                <div style="display: flex; gap: 15px; align-items: center; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span id="clock-display">00:00</span>
+                    <button class="utility-btn" id="theme-toggle" style="padding: 5px 10px;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="calendar-header">
+                <button class="nav-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <div class="month-display" id="month-display">January 2024</div>
+                <button class="nav-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <div class="calendar-wrapper">
+                <div class="weekdays-grid">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div class="days-grid" id="calendar-grid">
+                    </div>
+            </div>
+
+            <div class="footer-text">© 2025 Aizen. All rights reserved.</div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-selection">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Create</div>
+                <button class="utility-btn" onclick="closeAllModals()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="selection-grid">
+                <div class="selection-card" onclick="openModal('modal-task')">
+                    <i class="fas fa-check-circle selection-icon"></i>
+                    <h3>Add Task</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">To-do items with checkboxes</p>
+                </div>
+                <div class="selection-card" onclick="openModal('modal-event')">
+                    <i class="fas fa-calendar-alt selection-icon"></i>
+                    <h3>Add Event</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">Scheduled occurrences</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-task">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">New Task</div>
+                <button class="utility-btn" onclick="closeAllModals()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="styled-input" id="t-title" required>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <div class="form-group" style="flex:1">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="styled-input" id="t-date" required>
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label class="form-label">Time (Opt)</label>
+                        <input type="time" class="styled-input" id="t-time">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Deadline (Opt)</label>
+                    <input type="datetime-local" class="styled-input" id="t-deadline">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="styled-input" id="t-desc" rows="2"></textarea>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <div class="form-group" style="flex:1">
+                        <label class="form-label">Category</label>
+                        <select class="styled-select" id="t-category">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="School">School</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label class="form-label">Priority</label>
+                        <select class="styled-select" id="t-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Color</label>
+                    <div class="color-options" id="t-colors"></div>
+                </div>
+                <button type="submit" class="btn-full">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-event">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">New Event</div>
+                <button class="utility-btn" onclick="closeAllModals()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="event-form">
+                <input type="hidden" id="event-id">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="styled-input" id="e-title" required>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <div class="form-group" style="flex:1">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="styled-input" id="e-date" required>
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label class="form-label">Time (Opt)</label>
+                        <input type="time" class="styled-input" id="e-time">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="styled-input" id="e-desc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select class="styled-select" id="e-priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Color</label>
+                    <div class="color-options" id="e-colors"></div>
+                </div>
+                <button type="submit" class="btn-full">Save Event</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-day">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="day-view-date">January 1</div>
+                <button class="utility-btn" onclick="closeAllModals()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="day-items-list">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-howto">
+        <div class="modal-content" style="text-align: center; max-width: 600px;">
+            <div style="display:flex; justify-content:flex-end;">
+                <button class="utility-btn" onclick="closeAllModals()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <h2 style="color: var(--accent-green); margin-bottom: 20px; font-size: 1.8rem;">About Aizitivity</h2>
+            
+            <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-primary); text-align: justify; padding: 0 10px;">
+                The Aizitivity is a modern productivity tool designed to effortlessly manage your schedule without the need for a login. It features a Smart Calendar View utilizing an intuitive "Dot System" Green dots for active tasks, Blue for completed ones, and Orange for mixed statuses allowing you to instantly gauge your day's status at a glance. 
+                <br><br>
+                It offers a flexible Creation System where you can choose between a "Task" for to-do items with checkboxes and deadlines, or an "Event" for fixed schedules. To streamline your workflow, it is equipped with Real-Time Filters and Search capabilities, enabling you to quickly locate and sort items based on category, priority, or status. 
+                <br><br>
+                Most importantly, it employs an Auto-Save feature using Local Storage, ensuring that all your data is automatically saved and retrieved within the browser, even if you refresh or close the website.
+                <br><br>
+                Created by Steven, the Aizitivity is your go-to solution for staying organized and productive with ease.
+            </p>
+        </div>
+    </div>
+    
+    <script src="sw-register.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

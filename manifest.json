@@ -1,0 +1,32 @@
+{
+    "name": "Aizitivity Calendar",
+    "short_name": "Aizitivity",
+    "description": "An offline-first PWA Calendar for tasks and events.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0f1014",
+    "theme_color": "#0f1014",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "logo.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "384x384",
+            "type": "image/png"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        }
+    ]
+}

@@ -1,0 +1,611 @@
+:root {
+    /* Theme Variables - Dark Mode Default */
+    --bg-color: #0f1014;
+    --sidebar-bg: rgba(24, 25, 29, 0.95); 
+    --card-bg: rgba(34, 35, 39, 0.7);
+    --input-bg: rgba(44, 45, 50, 0.8);
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent-green: #00ff88; /* Neon Green */
+    --accent-green-glow: 0 0 8px rgba(0, 255, 136, 0.3);
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    /* Custom Arrow Color for Dark Mode (Base64 SVG replacement) */
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    /* Dots Colors */
+    --dot-active: #00ff88;    /* Green */
+    --dot-completed: #00ccff; /* Blue */
+    --dot-mixed: #ffaa00;     /* Orange */
+}
+
+[data-theme="light"] {
+    --bg-color: #eef2f5;
+    --sidebar-bg: rgba(255, 255, 255, 0.95);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --input-bg: rgba(240, 240, 245, 0.9);
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --accent-green: #00b894;
+    --accent-green-glow: 0 0 8px rgba(0, 184, 148, 0.2);
+    --border-color: rgba(0, 0, 0, 0.05);
+    
+    /* Dark arrow for light mode */
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23636e72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 15% 15%, rgba(0, 255, 136, 0.03) 0%, transparent 25%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    overflow: hidden;
+    display: flex;
+}
+
+.app-title-container {
+    display: flex;       
+    align-items: center; 
+    gap: 10px;           
+    margin-bottom: 25px;   
+}
+
+.app-logo {
+    width: 70px;
+    height: 70px;
+   
+}
+
+/* --- Layout --- */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* --- Left Sidebar --- */
+.sidebar {
+    width: 340px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    border-right: 1px solid var(--border-color);
+    z-index: 10;
+    overflow-y: auto;
+    will-change: transform;
+}
+
+/* --- Keyframes for Title Animation --- */
+@keyframes gradientRun {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    /* Animated Gradient Background */
+    background: linear-gradient(270deg, var(--text-primary), var(--accent-green), var(--text-primary));
+    background-size: 200% 200%;
+    animation: gradientRun 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sidebar Button */
+.create-btn-block {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-green), #00cc88);
+    color: #000;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: var(--accent-green-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.create-btn-block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+}
+
+/* Sidebar Cards */
+.sidebar-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- Form Elements Fix --- */
+.styled-input, .styled-select {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 10px;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Specifically Fix Select "Stock" Look */
+.styled-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 40px; /* Space for arrow */
+    background-image: var(--select-arrow);
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
+    cursor: pointer;
+}
+
+.styled-input:hover, .styled-select:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(44, 45, 50, 0.95);
+}
+
+
+/* --- Right Main Content --- */
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Calendar Header */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(5px); 
+}
+
+.month-display {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.nav-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-btn:hover {
+    background: var(--accent-green);
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* Calendar Grid */
+.calendar-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+}
+
+.weekdays-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr;
+    flex-grow: 1;
+    overflow-y: hidden;
+    will-change: contents;
+}
+
+.calendar-day {
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+    position: relative;
+    min-height: 80px;
+    transition: background-color 0.2s ease; 
+}
+
+.calendar-day:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.calendar-day.today {
+    background: rgba(0, 255, 136, 0.05);
+}
+.calendar-day.today .day-number {
+    color: var(--accent-green);
+    font-weight: 700;
+}
+
+.day-number {
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+/* Dots Indicators */
+.dots-container {
+    display: flex;
+    gap: 4px;
+    margin-top: 5px;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* --- Footer --- */
+.footer-text {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* --- Modals --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); 
+    backdrop-filter: blur(3px); 
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    will-change: opacity;
+}
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: var(--sidebar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    transform: translate3d(0, 30px, 0) scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    max-height: 85vh;
+    overflow-y: auto;
+    will-change: transform;
+}
+.modal-overlay.active .modal-content {
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+/* Form Controls */
+.form-group { margin-bottom: 15px; }
+.form-label { display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 5px; }
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent-green);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btn-full:hover { 
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+    transform: translateY(-1px);
+}
+
+/* Color Picker */
+.color-options { display: flex; gap: 10px; }
+.color-circle {
+    width: 25px; height: 25px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; transition: transform 0.2s;
+}
+.color-circle:hover { transform: scale(1.2); }
+.color-circle.selected { border-color: #fff; transform: scale(1.1); }
+
+/* Create Selection Grid */
+.selection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.selection-card {
+    background: var(--input-bg);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.selection-card:hover {
+    border-color: var(--accent-green);
+    transform: translateY(-3px);
+}
+.selection-icon { font-size: 2.5rem; color: var(--accent-green); margin-bottom: 15px; }
+
+/* Day View List */
+.task-item {
+    background: var(--input-bg);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--accent-green);
+}
+.task-actions i {
+    margin-left: 10px; cursor: pointer; transition: color 0.2s;
+}
+.task-actions i:hover { color: var(--accent-green); }
+
+/* Sidebar Bottom Controls */
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.utility-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+.utility-btn:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-green); }
+
+/* --- PWA Toast/Notification Style --- */
+.pwa-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--card-bg);
+    color: var(--text-primary);
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out, visibility 0.3s;
+    z-index: 3000; /* Above modals */
+}
+
+.pwa-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+/* --- PWA Offline Mask (New Notion-style feature) --- */
+.offline-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color); /* Matches body background */
+    z-index: 5000; /* Ensure it covers everything */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0.5s;
+    text-align: center;
+}
+
+.offline-mask.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.offline-content {
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 15px;
+    /* Optional: If you want a slight box to make it stand out */
+    /* background: var(--sidebar-bg); */ 
+}
+
+.offline-icon {
+    font-size: 3rem;
+    color: var(--accent-green);
+    margin-bottom: 20px;
+}
+
+.offline-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.offline-message {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* Responsive - Mobile Reordering */
+@media (max-width: 900px) {
+    body { overflow: auto; } /* Allow full body scroll */
+    
+    .app-container {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+        padding-bottom: 40px;
+    }
+
+    /* Unwrap sidebar to let children participate in main flex container */
+    .sidebar {
+        display: contents; 
+    }
+
+    /* --- REORDERING LOGIC --- */
+    /* 1. App Title */
+    .app-title {
+        order: 1;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        margin: 0;
+    }
+
+    /* 2. Create Button */
+    .create-btn-block {
+        order: 2;
+        margin: 0 20px 20px 20px;
+        width: calc(100% - 40px);
+    }
+
+    /* 3. Calendar (Main Content) */
+    .main-content {
+        order: 3;
+        min-height: 500px;
+        padding: 0 20px 20px 20px;
+        height: auto;
+        overflow: visible;
+    }
+
+    /* 4. Search */
+    .sidebar-card:nth-child(3) { 
+        order: 4;
+        margin: 0 20px 20px 20px;
+    }
+    
+    .sidebar-card {
+        order: 4; /* Both Search and Filters go after Calendar */
+        margin: 0 20px 20px 20px;
+    }
+
+    /* 5. Sidebar Bottom (Settings/Clock) */
+    .sidebar-bottom {
+        order: 5;
+        border-top: none;
+        padding-bottom: 40px;
+    }
+
+    /* Fixes for mobile styles */
+    .calendar-wrapper {
+        overflow: visible;
+    }
+    .days-grid {
+        overflow: visible;
+    }
+    
+    .pwa-toast {
+        bottom: 10px;
+        right: 10px;
+        width: calc(100% - 20px);
+    }
+}
